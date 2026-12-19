@@ -46,7 +46,7 @@ A pattern that matches nothing is an error, so a typo can't look like a pass. Pr
 
 ## Limits
 
-x86-64 Linux with AVX2 only, so use an `ubuntu` runner. The download is about 1 GB and unpacks to about 3.7 GB. Crates use rattleup's layout: `src/main.rt`, with optional `specs/`, `lemmas/` and `proofs/`. Projects that need Bazel can use this to install and then run their own steps.
+x86-64 Linux with AVX2 only, so use an `ubuntu` runner. The download is about 1 GB and unpacks to about 3.7 GB. Crates use rattleup's layout: `src/main.rt`, with optional `specs/`, `lemmas/` and `proofs/`. If your project builds with Bazel, use [CS21B043/setup-rattle](https://github.com/CS21B043/setup-rattle) instead: it has the same name, but it sets up Rattle's Bazel rules too.
 
 ## Credits
 
