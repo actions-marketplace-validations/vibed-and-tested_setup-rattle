@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - id: rattle
         uses: ./
+      - name: The compiler has to be the one that others built from source
+        run: echo "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  $RATTLE_HOME/bin/rattle" | sha256sum --check
       - name: Copy an example, and break a second copy of it
         run: |
           cp -R "$RATTLE_HOME/examples/width" good

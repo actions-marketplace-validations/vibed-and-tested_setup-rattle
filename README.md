@@ -38,7 +38,8 @@ A pattern that matches nothing is an error, so a typo can't look like a pass. Pr
 
 ## What you are trusting
 
-- The compiler is a prebuilt binary from [mikamika06/rattleup](https://github.com/mikamika06/rattleup), which did the hard part. This action pins one release by SHA-256, so it can't change under you, but a checksum doesn't show that the build is honest.
+- The compiler is a prebuilt binary from [mikamika06/rattleup](https://github.com/mikamika06/rattleup), which did the hard part. This action pins one release by SHA-256, so it can't change under you.
+- The compiler inside has SHA-256 `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`. [jattle](https://github.com/crutcher/jattle/blob/de413f1fc391d8eb63b52d463f5d9fd834af164a/docs/TOOLCHAIN.md#building-rattle) built Rattle from source separately and reports the same hash. That is good evidence that the binary matches Anthropic's source, and you can build it yourself to check. This action's CI checks the hash on every run.
 - That release includes recorded proofs of the standard library, which are reused and not checked again.
 - Rattle is a research preview with known holes. A green tick is not a security audit.
 - Pull requests can contain anything. Use `pull_request`, not `pull_request_target`, and give the job no secrets.
