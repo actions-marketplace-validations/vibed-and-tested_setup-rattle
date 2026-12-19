@@ -1,0 +1,44 @@
+name: Setup Rattle
+description: Install a prebuilt Rattle compiler and check your proofs on every push (unofficial)
+branding:
+  icon: check-circle
+  color: orange
+
+inputs:
+  check:
+    description: Files or crate folders to check, one per line. Globs work. Leave empty to only install.
+    default: ""
+  mode:
+    description: "'proved' checks every proof. 'unproved' only compiles, and guarantees nothing."
+    default: proved
+  version:
+    description: Release tag of mikamika06/rattleup to install. If you change it, change sha256 too.
+    default: rattle-3237c1496
+  sha256:
+    description: SHA-256 that the release's rattle-x86_64-linux.tar.zst must have.
+    default: 71fce15c5c67b74e81a5236d9e5d1a3018adb6ad7244cd82bafa6cd810b3d78f
+
+outputs:
+  rattle-home:
+    description: Folder that Rattle was installed in
+    value: ${{ steps.install.outputs.rattle-home }}
+  commit:
+    description: The anthropics/rattle commit that the compiler was built from
+    value: ${{ steps.install.outputs.commit }}
+
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      env:
+        SETUP_VERSION: ${{ inputs.version }}
+        SETUP_SHA256: ${{ inputs.sha256 }}
+      run: 'bash "$GITHUB_ACTION_PATH/scripts/install.sh"'
+
+    - if: inputs.check != ''
+      shell: bash
+      env:
+        CHECK_PATHS: ${{ inputs.check }}
+        CHECK_MODE: ${{ inputs.mode }}
+      run: 'bash "$GITHUB_ACTION_PATH/scripts/check.sh"'

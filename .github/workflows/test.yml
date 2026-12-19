@@ -1,0 +1,41 @@
+name: Test
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/test.sh
+
+  real-compiler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - id: rattle
+        uses: ./
+      - name: Copy an example, and break a second copy of it
+        run: |
+          cp -R "$RATTLE_HOME/examples/width" good
+          cp -R good bad
+          # The contract still promises a + b, but now the code returns a.
+          sed -i 's/^    a + b$/    a/' bad/src/main.rt
+          ! diff -q good/src/main.rt bad/src/main.rt
+      - name: The correct program has to pass
+        uses: ./
+        with:
+          check: good
+      - name: The broken program has to fail
+        id: bad
+        continue-on-error: true
+        uses: ./
+        with:
+          check: bad
+      - if: steps.bad.outcome != 'failure'
+        run: echo "::error::a wrong program was accepted" && exit 1
